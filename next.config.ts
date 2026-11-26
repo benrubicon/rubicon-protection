@@ -1,4 +1,10 @@
 import type { NextConfig } from "next";
+import type { Redirect } from "next/dist/lib/load-custom-routes";
+import {
+  BLUE_LINE_HOSTS,
+  BLUE_LINE_TARGET_ORIGIN,
+  exactPathMap,
+} from "./lib/blue-line-redirects";
 
 /**
  * Permanent redirects for retired GoDaddy/WordPress URLs.
@@ -104,8 +110,59 @@ const nextConfig: NextConfig = {
   trailingSlash: false,
   skipTrailingSlashRedirect: true,
   async redirects() {
-    const rules: { source: string; destination: string; permanent: boolean }[] =
-      [];
+    const rules: Redirect[] = [];
+
+    // Blue Line hosts first so a request never takes a same-host hop
+    // and then a second hop to www.rubiconprotection.com.
+    const absolute = (dest: string) =>
+      dest === "/"
+        ? `${BLUE_LINE_TARGET_ORIGIN}/`
+        : `${BLUE_LINE_TARGET_ORIGIN}${dest}`;
+
+    const hostRules: {
+      source: string;
+      destination: string;
+    }[] = [];
+    for (const [source, destination] of Object.entries(exactPathMap)) {
+      hostRules.push({ source, destination: absolute(destination) });
+      if (source !== "/" && !source.includes(":") && !source.endsWith("/")) {
+        hostRules.push({
+          source: `${source}/`,
+          destination: absolute(destination),
+        });
+      }
+    }
+    // Prefix / wildcard maps (gaps + leftover WordPress trees)
+    const wildcards: { source: string; destination: string }[] = [
+      { source: "/body-guards-in-:city", destination: absolute("/executive-protection") },
+      { source: "/bodyguards-in-:city", destination: absolute("/executive-protection") },
+      { source: "/security-guards-in-:city", destination: absolute("/security-guards") },
+      { source: "/bodyguards/:path+", destination: absolute("/executive-protection") },
+      { source: "/executive-protection/:path+", destination: absolute("/executive-protection") },
+      { source: "/event-security/:path+", destination: absolute("/event-security") },
+      { source: "/security-guards/:path+", destination: absolute("/security-guards") },
+      { source: "/workplace-violence/:path+", destination: absolute("/security-guards") },
+      { source: "/industries/:path+", destination: `${BLUE_LINE_TARGET_ORIGIN}/industries/:path+` },
+      { source: "/articles/:path+", destination: absolute("/") },
+      { source: "/author/:path+", destination: absolute("/") },
+      { source: "/category/:path+", destination: absolute("/") },
+      { source: "/logosliderwp/:path+", destination: absolute("/") },
+      { source: "/theft/:path+", destination: absolute("/") },
+      // Catch-all last for each host
+      { source: "/:path*", destination: absolute("/") },
+    ];
+    for (const host of BLUE_LINE_HOSTS) {
+      const has = [{ type: "host" as const, value: host }];
+      for (const rule of [...hostRules, ...wildcards]) {
+        rules.push({
+          source: rule.source,
+          destination: rule.destination,
+          statusCode: 301,
+          has,
+        });
+      }
+    }
+
     for (const { source, destination } of legacyRedirects) {
       rules.push({ source, destination, permanent: true });
       // Collapse trailing-slash → destination in one hop (avoids
