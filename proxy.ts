@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import {
+  blueLineAbsoluteUrl,
+  isBlueLineHost,
+} from "@/lib/blue-line-redirects";
 
 /**
  * Retired GoDaddy/WordPress paths → current App Router paths.
@@ -114,6 +118,14 @@ function redirectTo(request: NextRequest, pathname: string) {
 }
 
 export function proxy(request: NextRequest) {
+  const host =
+    request.headers.get("host") || request.nextUrl.hostname || "";
+  if (isBlueLineHost(host)) {
+    const dest = new URL(blueLineAbsoluteUrl(request.nextUrl.pathname));
+    dest.search = request.nextUrl.search;
+    return NextResponse.redirect(dest, 301);
+  }
+
   const { pathname } = request.nextUrl;
 
   const dest = destinationFor(pathname);
@@ -133,6 +145,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|webp|mp4|ico|txt|xml)$).*)",
+    "/((?!api|_next/static|_next/image|.*\\.(?:png|jpg|jpeg|gif|svg|webp|mp4)$).*)",
   ],
 };
