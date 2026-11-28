@@ -23,6 +23,7 @@ export const orgJsonLd = {
   knowsAbout: [
     "Executive protection",
     "Event security",
+    "Event venue security",
     "Wedding security",
     "Data center penetration testing",
     "Physical security penetration testing",
