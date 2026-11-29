@@ -398,6 +398,22 @@ html.hero-opt-lock body {
   overflow: hidden;
 }
 
+/* Let the fixed intro/cover paint over the sticky header and fill the viewport. */
+html.hero-opt-lock main,
+html.hero-opt-cover main {
+  position: relative;
+  z-index: 80;
+}
+html.hero-opt-lock .site-header,
+html.hero-opt-cover .site-header {
+  z-index: 1;
+}
+
+.hero.hero-opt {
+  overflow: visible;
+  min-height: calc(100svh + var(--hero-pull));
+}
+
 .site-header.site-header--over-hero {
   background: transparent;
   border-bottom-color: transparent;
@@ -416,22 +432,14 @@ html.hero-opt-lock body {
 .hero-opt-b .hero-opt-b__copy,
 .hero-opt-c .hero-opt-c__copy {
   display: flex;
-  min-height: calc(100svh + 0.25rem);
+  min-height: calc(100svh + var(--hero-pull));
   padding-top: calc(var(--hero-pull) + 1.25rem);
-}
-
-@media (min-width: 640px) {
-  .hero-opt-a .hero-opt-a__stage,
-  .hero-opt-b .hero-opt-b__copy,
-  .hero-opt-c .hero-opt-c__copy {
-    min-height: calc(100svh - 4.75rem);
-  }
 }
 
 .hero-opt-intro {
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -647,28 +655,16 @@ html.hero-opt-lock body {
   to { opacity: 1; transform: scaleX(1); }
 }
 
-.hero-opt-c__media {
-  clip-path: circle(0% at 50% 50%);
-  transition: clip-path 1.15s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.hero-opt-c.is-open .hero-opt-c__media {
-  clip-path: circle(150% at 50% 50%);
-}
-
-.hero-opt-c.is-static .hero-opt-c__media {
-  clip-path: none;
-  transition: none;
-}
-
 .hero-opt-c__logo-hold {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 12;
+  z-index: 90;
   display: grid;
   place-items: center;
   pointer-events: none;
-  transition: opacity 0.7s ease, visibility 0.7s;
+  background: #000;
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 1.15s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s ease 0.7s, visibility 0.4s 0.7s;
 }
 
 .hero-opt-c__logo {
@@ -680,6 +676,7 @@ html.hero-opt-lock body {
 }
 
 .hero-opt-c.is-open .hero-opt-c__logo-hold {
+  clip-path: circle(0% at 50% 50%);
   opacity: 0;
   visibility: hidden;
 }

@@ -15,9 +15,18 @@ export function HeroOptionC() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    if (!reducedMotion) {
+      document.documentElement.classList.add("hero-opt-cover");
+    }
     const delay = reducedMotion ? 0 : 720;
-    const id = window.setTimeout(() => setOpen(true), delay);
-    return () => window.clearTimeout(id);
+    const id = window.setTimeout(() => {
+      document.documentElement.classList.remove("hero-opt-cover");
+      setOpen(true);
+    }, delay);
+    return () => {
+      window.clearTimeout(id);
+      document.documentElement.classList.remove("hero-opt-cover");
+    };
   }, [reducedMotion]);
 
   const state = open ? (reducedMotion ? "is-static" : "is-open") : "is-closed";
