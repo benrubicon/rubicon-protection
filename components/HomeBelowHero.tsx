@@ -2,82 +2,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { NationwideBand } from "@/components/NationwideBand";
-import { Photo } from "@/components/Photo";
 import { industries } from "@/lib/industries";
-import { photos } from "@/lib/photos";
 import { services } from "@/lib/site";
 
-/** Existing homepage body, unchanged, so hero preview routes can sit above it. */
+/** Homepage body below the hero. */
 export function HomeBelowHero() {
   return (
     <>
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <p className="kicker">Service specialties</p>
+          <p className="kicker">How we support clients</p>
           <h2 className="display mt-3 text-3xl font-semibold uppercase sm:text-4xl">
-            Built for commercial clients
+            We staff the post within 24 hours
           </h2>
           <p className="mt-4 max-w-3xl text-muted leading-7">
-            We provide security for large events and concerts, tribal casinos, and
-            businesses of every kind. Executive protection covers celebrities,
-            top-tier athletes, and high-net-worth individuals. Our strength is our
-            people: trained, experienced, and ready to support a client who
-            cannot afford a weak post.
+            Commercial clients call Rubicon when they have a need. We staff the
+            post within 24 hours, armed or unarmed, with people who are ready
+            for the site.
           </p>
-          <p className="mt-4 max-w-3xl text-muted leading-7">
-            From 2016 through June 2022, Rubicon provided venue security staffing
-            at Sunlight Supply Amphitheater / RV Inn Style Resorts Amphitheater
-            (now Cascades Amphitheater) in Ridgefield, Washington. Headliners
-            staffed by season are on the{" "}
-            <Link className="text-white underline" href="/event-security#event-venue-security">
-              Event Security
-            </Link>{" "}
-            page.
-          </p>
-          <p className="mt-4 max-w-3xl text-muted leading-7">
-            We also do a lot of weddings: guest list check-in, security where
-            alcohol is served, and staffing to the venue&apos;s requirements.{" "}
-            <Link className="text-white underline" href="/wedding-security">
-              Wedding Security
-            </Link>
-            .
-          </p>
-          <p className="mt-4 max-w-3xl text-muted leading-7">
-            For data centers, Rubicon runs physical security penetration tests:
-            five years of work across dozens of facilities, done by our own
-            team.{" "}
-            <Link
-              className="text-white underline"
-              href="/data-center-penetration-testing"
-            >
-              Data Center Penetration Testing
-            </Link>
-            .
-          </p>
-          <p className="mt-4 max-w-3xl text-muted leading-7">
-            We also run a threat monitoring program: daily review of public
-            online content about the people we protect, so the detail knows
-            about a problem before it shows up in person.{" "}
-            <Link className="text-white underline" href="/threat-monitoring">
-              Threat Monitoring
-            </Link>
-            .
-          </p>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              "Large events and concerts",
-              "Tribal casinos",
-              "Businesses of all kinds",
-              "Celebrity, athlete, and HNW protection",
-            ].map((item) => (
-              <li
-                key={item}
-                className="panel px-4 py-5 text-sm font-medium"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -107,6 +49,8 @@ export function HomeBelowHero() {
           </div>
         </div>
       </section>
+
+      <NationwideBand />
 
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
@@ -144,35 +88,6 @@ export function HomeBelowHero() {
               );
             })}
           </ul>
-        </div>
-      </section>
-
-      <NationwideBand />
-
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <p className="kicker">Fleet</p>
-          <h2 className="display mt-3 text-3xl font-semibold uppercase sm:text-4xl">
-            Marked patrol vehicles
-          </h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <Photo
-              {...photos.teslaRear}
-              fit="contain"
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            />
-            <Photo
-              {...photos.ioniqFront}
-              fit="contain"
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            />
-            <Photo
-              {...photos.teslaSide}
-              fit="contain"
-              className="sm:col-span-2 lg:col-span-1"
-              sizes="(min-width: 1024px) 33vw, 100vw"
-            />
-          </div>
         </div>
       </section>
 
