@@ -682,7 +682,7 @@ html.hero-opt-cover .site-header {
 }
 
 .hero-opt-c__title {
-  font-size: clamp(2.2rem, 6vw, 5.2rem);
+  font-size: clamp(1.9rem, 5.2vw, 4.4rem);
 }
 
 .hero-opt-c.is-closed .hero-opt-c__copy {
@@ -707,16 +707,13 @@ html.hero-opt-cover .site-header {
 .hero-opt-c.is-open .hero-opt-c__still:nth-child(3) { animation-delay: 1.45s; }
 
 .hero-opt-c__stills {
-  max-height: 42vh;
-  overflow: hidden;
+  width: 13.5rem;
 }
 
 .hero-opt-c__still {
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  aspect-ratio: 16 / 10;
-  min-height: 0;
-  flex: 1 1 0;
+  height: 6.5rem;
 }
 
 @media (max-width: 639px) {

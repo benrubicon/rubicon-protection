@@ -62,10 +62,10 @@ export function HeroOptionC() {
             the country. One contract, one point of contact, and we staff every
             post in every city.
           </p>
-          <HeroCtas className="hero-opt-c__ctas mt-8" />
+          <HeroCtas className="hero-opt-c__ctas mt-5" />
         </div>
 
-        <ul className="hero-opt-c__stills mt-8 hidden max-w-xs flex-col gap-3 lg:flex">
+        <ul className="hero-opt-c__stills mt-5 hidden flex-col gap-2 lg:flex">
           {stills.map((photo) => (
             <li key={photo.src} className="hero-opt-c__still">
               <Image
