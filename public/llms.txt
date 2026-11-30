@@ -32,5 +32,7 @@ Licenses: AZ DPS Security Guard Company #1732763; AZ DPS Private Investigator #1
 - [Concerts and large venues](https://www.rubiconprotection.com/industries/concerts-venues)
 - [International](https://www.rubiconprotection.com/industries/international)
 
+- [About Us](https://www.rubiconprotection.com/about): leadership, credentials, and the kinds of work Rubicon staffs.
+
 ## Contact
 - [Request a quote](https://www.rubiconprotection.com/contact)

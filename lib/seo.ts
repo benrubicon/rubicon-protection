@@ -8,6 +8,18 @@ export const orgJsonLd = {
   "@id": `${siteUrl}/#organization`,
   name: site.name,
   url: siteUrl,
+  founder: [
+    {
+      "@type": "Person",
+      name: "Ben LaFountaine",
+      jobTitle: "Co-Founder and CEO",
+    },
+    {
+      "@type": "Person",
+      name: "Joe Tagliarino",
+      jobTitle: "Co-Founder",
+    },
+  ],
   logo: `${siteUrl}/logo-lion.png`,
   image: `${siteUrl}/logo-lion.png`,
   telephone: site.phoneTel,

@@ -45,6 +45,11 @@ export function Footer() {
               </a>
             </li>
             <li>
+              <Link className="text-white hover:underline" href="/about">
+                About Us
+              </Link>
+            </li>
+            <li>
               <Link className="text-white hover:underline" href="/contact">
                 Get a Quote
               </Link>
