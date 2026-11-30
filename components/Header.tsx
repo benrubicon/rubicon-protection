@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LogoMark } from "@/components/LogoMark";
 import { industries } from "@/lib/industries";
 import { serviceNav, site } from "@/lib/site";
@@ -77,13 +77,30 @@ function Menu({
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const cinematic = pathname === "/";
   const industryItems = industries.map((item) => ({
     href: item.href,
     label: item.title,
   }));
 
+  useEffect(() => {
+    if (!cinematic) return;
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    const frame = window.requestAnimationFrame(onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [cinematic]);
+
+  const overHero = cinematic && !scrolled && !open;
+
   return (
-    <header className="site-header sticky top-0 z-50">
+    <header
+      className={`site-header top-0 z-50 ${cinematic ? "fixed w-full" : "sticky"}${overHero ? " site-header--over-hero" : ""}`}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           href="/"
