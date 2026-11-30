@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 import { HeroCtas } from "@/components/hero-options/HeroCtas";
 import { usePrefersReducedMotion } from "@/components/hero-options/usePrefersReducedMotion";
 
-const stills = [photos.officer, photos.teslaRear, photos.ioniqFront] as const;
+const stills = [photos.officer, photos.teslaRear] as const;
 
 export function HeroOptionC() {
   const reducedMotion = usePrefersReducedMotion();
