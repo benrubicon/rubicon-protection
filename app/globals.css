@@ -392,26 +392,23 @@ a:hover .link-more {
 }
 
 
-/* ---------- Hero opening previews (/hero-a, /hero-b, /hero-c) ---------- */
+/* ---------- Homepage cinematic hero ---------- */
 html.hero-opt-lock,
 html.hero-opt-lock body {
   overflow: hidden;
 }
 
-/* Let the fixed intro/cover paint over the sticky header and fill the viewport. */
-html.hero-opt-lock main,
-html.hero-opt-cover main {
+html.hero-opt-lock main {
   position: relative;
   z-index: 80;
 }
-html.hero-opt-lock .site-header,
-html.hero-opt-cover .site-header {
+html.hero-opt-lock .site-header {
   z-index: 1;
 }
 
 .hero.hero-opt {
   overflow: visible;
-  /* On these preview routes the header is fixed, so the hero can be a true 100svh. */
+  /* Header is fixed on the homepage, so the hero can be a true 100svh. */
   margin-top: 0;
   height: 100svh;
   min-height: 100svh;
@@ -432,20 +429,10 @@ html.hero-opt-cover .site-header {
     linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.22) 42%, rgba(0, 0, 0, 0.82) 100%);
 }
 
-.hero-opt-a .hero-opt-a__stage,
-.hero-opt-b .hero-opt-b__copy,
-.hero-opt-c .hero-opt-c__copy {
+.hero-opt-a .hero-opt-a__stage {
   display: flex;
   min-height: 100svh;
   padding-top: calc(var(--hero-pull) + 1.25rem);
-}
-
-.hero-opt-c .hero-opt-c__copy {
-  position: absolute;
-  inset: 0;
-  min-height: 0;
-  height: auto;
-  padding-bottom: 1.5rem;
 }
 
 .hero-opt-intro {
@@ -578,13 +565,6 @@ html.hero-opt-cover .site-header {
   transition-duration: 0.7s;
 }
 
-.hero-opt-a__ctas {
-  opacity: 0;
-}
-.hero-opt-a__ctas.is-shown {
-  animation: heroOptFade 0.7s ease 0.15s forwards;
-}
-
 .hero-opt-cue {
   position: absolute;
   left: 50%;
@@ -615,163 +595,20 @@ html.hero-opt-cover .site-header {
   100% { opacity: 0; transform: translateY(14px); }
 }
 
-.hero-opt-b__title {
-  font-size: clamp(2.4rem, 7vw, 6rem);
-}
-
-.hero-opt-b__line {
-  display: block;
-}
-
-.hero-opt-b__line em {
-  font-style: normal;
-  color: #2dd4bf;
-}
-
-.hero-opt-b__rule {
-  display: block;
-  width: 4.5rem;
-  height: 2px;
-  margin: 1.5rem auto 0;
-  background: #2dd4bf;
-  box-shadow: 0 0 10px rgba(45, 212, 191, 0.7);
-  transform-origin: center;
-}
-
-.hero-opt-b__copy.is-animated .hero-opt-b__kicker,
-.hero-opt-b__copy.is-animated .hero-opt-b__line,
-.hero-opt-b__copy.is-animated .hero-opt-b__rule,
-.hero-opt-b__copy.is-animated .hero-opt-b__lead,
-.hero-opt-b__copy.is-animated .hero-opt-b__ctas {
-  opacity: 0;
-  animation: heroOptRise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-}
-
-.hero-opt-b__copy.is-animated .hero-opt-b__kicker { animation-delay: 0.15s; }
-.hero-opt-b__copy.is-animated .hero-opt-b__line--1 { animation-delay: 0.35s; }
-.hero-opt-b__copy.is-animated .hero-opt-b__line--2 { animation-delay: 0.62s; }
-.hero-opt-b__copy.is-animated .hero-opt-b__rule {
-  animation-name: heroOptRule;
-  animation-delay: 0.95s;
-}
-.hero-opt-b__copy.is-animated .hero-opt-b__lead { animation-delay: 1.1s; }
-.hero-opt-b__copy.is-animated .hero-opt-b__ctas { animation-delay: 1.35s; }
-
-@keyframes heroOptRise {
-  from { opacity: 0; transform: translateY(0.7rem); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes heroOptRule {
-  from { opacity: 0; transform: scaleX(0.2); }
-  to { opacity: 1; transform: scaleX(1); }
-}
-
-.hero-opt-c__logo-hold {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  background: #000;
-  clip-path: circle(150% at 50% 50%);
-  transition: clip-path 1.15s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s ease 0.7s, visibility 0.4s 0.7s;
-}
-
-.hero-opt-c__logo {
-  width: clamp(140px, 24vmin, 220px);
-  height: auto;
-  opacity: 0;
-  transform: scale(0.92);
-  animation: heroOptLogo 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s forwards;
-}
-
-.hero-opt-c.is-open .hero-opt-c__logo-hold {
-  clip-path: circle(0% at 50% 50%);
-  opacity: 0;
-  visibility: hidden;
-}
-
-.hero-opt-c__title {
-  font-size: clamp(1.9rem, 5.2vw, 4.4rem);
-}
-
-.hero-opt-c.is-closed .hero-opt-c__copy {
-  opacity: 0;
-}
-
-.hero-opt-c.is-open .hero-opt-c__kicker,
-.hero-opt-c.is-open .hero-opt-c__title,
-.hero-opt-c.is-open .hero-opt-c__lead,
-.hero-opt-c.is-open .hero-opt-c__ctas,
-.hero-opt-c.is-open .hero-opt-c__still {
-  opacity: 0;
-  animation: heroOptRise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-}
-
-.hero-opt-c.is-open .hero-opt-c__kicker { animation-delay: 0.55s; }
-.hero-opt-c.is-open .hero-opt-c__title { animation-delay: 0.75s; }
-.hero-opt-c.is-open .hero-opt-c__lead { animation-delay: 1s; }
-.hero-opt-c.is-open .hero-opt-c__ctas { animation-delay: 1.2s; }
-.hero-opt-c.is-open .hero-opt-c__still:nth-child(1) { animation-delay: 1.15s; }
-.hero-opt-c.is-open .hero-opt-c__still:nth-child(2) { animation-delay: 1.3s; }
-.hero-opt-c.is-open .hero-opt-c__still:nth-child(3) { animation-delay: 1.45s; }
-
-.hero-opt-c__stills {
-  width: 13.5rem;
-}
-
-.hero-opt-c__still {
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  height: 6.5rem;
-}
-
-@media (max-width: 639px) {
-  .hero-opt-c .hero-opt-c__copy {
-    padding-bottom: 1.5rem;
-  }
-  .hero-opt-c__title {
-    font-size: clamp(1.9rem, 11vw, 2.6rem);
-  }
-  .hero-opt-c__lead {
-    margin-top: 0.9rem;
-  }
-}
-
-.hero-opt-c.is-static .hero-opt-c__logo-hold {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-opt-intro,
   .hero-opt-intro__logo,
   .hero-opt-intro__name,
   .hero-opt-intro__skip,
-  .hero-opt-a__ctas,
-  .hero-opt-phrase,
-  .hero-opt-b__copy.is-animated .hero-opt-b__kicker,
-  .hero-opt-b__copy.is-animated .hero-opt-b__line,
-  .hero-opt-b__copy.is-animated .hero-opt-b__rule,
-  .hero-opt-b__copy.is-animated .hero-opt-b__lead,
-  .hero-opt-b__copy.is-animated .hero-opt-b__ctas,
-  .hero-opt-c__media,
-  .hero-opt-c__logo,
-  .hero-opt-c.is-closed .hero-opt-c__copy {
-  opacity: 0;
-}
-
-.hero-opt-c.is-open .hero-opt-c__kicker,
-  .hero-opt-c.is-open .hero-opt-c__title,
-  .hero-opt-c.is-open .hero-opt-c__lead,
-  .hero-opt-c.is-open .hero-opt-c__ctas,
-  .hero-opt-c.is-open .hero-opt-c__still {
+  .hero-opt-phrase {
     animation: none;
     transition: none;
     opacity: 1;
     transform: none;
-    clip-path: none;
+  }
+
+  .hero-opt-phrase.is-leaving {
+    opacity: 0;
   }
 
   .hero-opt-cue span {

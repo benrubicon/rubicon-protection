@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 const allowSite = {
   allow: "/",
-  disallow: ["/api/", "/hero-a", "/hero-b", "/hero-c"],
-};
+  disallow: "/api/",
+} as const;
 
 // Named groups repeat Disallow: /api/ because a specific user-agent
 // group replaces the * group instead of merging with it.

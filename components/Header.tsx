@@ -74,15 +74,11 @@ function Menu({
   );
 }
 
-function isHeroPreview(pathname: string) {
-  return pathname === "/hero-a" || pathname === "/hero-b" || pathname === "/hero-c";
-}
-
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const cinematic = isHeroPreview(pathname);
+  const cinematic = pathname === "/";
   const industryItems = industries.map((item) => ({
     href: item.href,
     label: item.title,
