@@ -18,14 +18,16 @@ function heroCase(label: string) {
 
 /**
  * Existing site offerings only. "Security Guards" is listed as armed and
- * unarmed, which that page already covers. Event venue security is not on
- * this branch (unpublished work), so it is omitted.
+ * unarmed, which that page already covers. Event Venue Security is included
+ * now that the section is on /event-security.
  */
 export const heroServices: string[] = [
   ...serviceNav.flatMap((item) =>
     item.label === "Security Guards"
       ? ["Armed Security Guards", "Unarmed Security Guards"]
-      : [item.label],
+      : item.label === "Event Security"
+        ? ["Event Security", "Event Venue Security"]
+        : [item.label],
   ),
   ...industries.map((industry) => heroCase(industry.title)),
 ];

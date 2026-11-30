@@ -25,6 +25,16 @@ export function HomeBelowHero() {
             cannot afford a weak post.
           </p>
           <p className="mt-4 max-w-3xl text-muted leading-7">
+            From 2016 through June 2022, Rubicon provided venue security staffing
+            at Sunlight Supply Amphitheater / RV Inn Style Resorts Amphitheater
+            (now Cascades Amphitheater) in Ridgefield, Washington. Headliners
+            staffed by season are on the{" "}
+            <Link className="text-white underline" href="/event-security#event-venue-security">
+              Event Security
+            </Link>{" "}
+            page.
+          </p>
+          <p className="mt-4 max-w-3xl text-muted leading-7">
             We also do a lot of weddings: guest list check-in, security where
             alcohol is served, and staffing to the venue&apos;s requirements.{" "}
             <Link className="text-white underline" href="/wedding-security">

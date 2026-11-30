@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { IndustryVideo } from "@/components/IndustryVideo";
 import { Photo } from "@/components/Photo";
+import { EventVenueSecurity } from "@/components/EventVenueSecurity";
 import { stock } from "@/lib/photos";
 
 export const metadata: Metadata = {
@@ -103,6 +104,8 @@ export default function EventSecurityPage() {
           </article>
         </div>
       </section>
+
+      <EventVenueSecurity />
 
       <section>
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">

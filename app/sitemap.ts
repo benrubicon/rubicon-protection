@@ -4,9 +4,9 @@ import { siteUrl } from "@/lib/seo";
 
 /** Last meaningful content change per path, from git history (America/Phoenix). */
 const lastModified: Record<string, string> = {
-  "": "2026-11-11T19:30:43-07:00",
+  "": "2026-11-29T19:41:00-07:00",
   "/executive-protection": "2026-11-11T19:30:43-07:00",
-  "/event-security": "2026-11-03T13:15:57-07:00",
+  "/event-security": "2026-11-29T19:41:00-07:00",
   "/wedding-security": "2026-11-03T13:40:27-07:00",
   "/security-guards": "2026-11-09T07:03:29-07:00",
   "/data-center-penetration-testing": "2026-11-09T07:03:29-07:00",
