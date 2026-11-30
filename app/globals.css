@@ -411,9 +411,11 @@ html.hero-opt-cover .site-header {
 
 .hero.hero-opt {
   overflow: visible;
-  height: calc(100svh + var(--hero-pull));
-  min-height: calc(100svh + var(--hero-pull));
-  max-height: calc(100svh + var(--hero-pull));
+  /* On these preview routes the header is fixed, so the hero can be a true 100svh. */
+  margin-top: 0;
+  height: 100svh;
+  min-height: 100svh;
+  max-height: 100svh;
 }
 
 .site-header.site-header--over-hero {
@@ -434,7 +436,7 @@ html.hero-opt-cover .site-header {
 .hero-opt-b .hero-opt-b__copy,
 .hero-opt-c .hero-opt-c__copy {
   display: flex;
-  min-height: calc(100svh + var(--hero-pull));
+  min-height: 100svh;
   padding-top: calc(var(--hero-pull) + 1.25rem);
 }
 

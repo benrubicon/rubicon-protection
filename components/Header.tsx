@@ -103,7 +103,7 @@ export function Header() {
 
   return (
     <header
-      className={`site-header sticky top-0 z-50${overHero ? " site-header--over-hero" : ""}`}
+      className={`site-header top-0 z-50 ${cinematic ? "fixed w-full" : "sticky"}${overHero ? " site-header--over-hero" : ""}`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
