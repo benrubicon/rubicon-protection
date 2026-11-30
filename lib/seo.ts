@@ -31,6 +31,8 @@ export const orgJsonLd = {
     "Protective intelligence",
     "Armed security guards",
     "Unarmed security guards",
+    "Port security",
+    "Marine terminal security",
     "Construction site security",
     "Retail security",
     "Healthcare security",
@@ -63,6 +65,7 @@ export const orgJsonLd = {
       ["Event Security", "/event-security"],
       ["Wedding Security", "/wedding-security"],
       ["Security Guards", "/security-guards"],
+      ["Port Security", "/port-security"],
       [
         "Data Center Penetration Testing",
         "/data-center-penetration-testing",

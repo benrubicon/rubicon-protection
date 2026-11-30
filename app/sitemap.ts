@@ -4,11 +4,12 @@ import { siteUrl } from "@/lib/seo";
 
 /** Last meaningful content change per path, from git history (America/Phoenix). */
 const lastModified: Record<string, string> = {
-  "": "2026-11-29T19:41:00-07:00",
+  "": "2026-11-30T14:52:00-07:00",
   "/executive-protection": "2026-11-11T19:30:43-07:00",
   "/event-security": "2026-11-29T19:41:00-07:00",
   "/wedding-security": "2026-11-03T13:40:27-07:00",
   "/security-guards": "2026-11-09T07:03:29-07:00",
+  "/port-security": "2026-11-30T14:52:00-07:00",
   "/data-center-penetration-testing": "2026-11-09T07:03:29-07:00",
   "/threat-monitoring": "2026-11-11T19:30:43-07:00",
   "/national-accounts": "2026-10-30T08:11:37-07:00",
@@ -35,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/event-security",
     "/wedding-security",
     "/security-guards",
+    "/port-security",
     "/data-center-penetration-testing",
     "/threat-monitoring",
     "/national-accounts",
