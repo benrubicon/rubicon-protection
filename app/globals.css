@@ -406,6 +406,15 @@ html.hero-opt-lock .site-header {
   z-index: 1;
 }
 
+/* Repeat visits / reduced motion: hide the SSR splash before first paint. */
+html.hero-intro-skip .hero-opt-intro {
+  display: none !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: none;
+}
+
 .hero.hero-opt {
   overflow: visible;
   /* Header is fixed on the homepage, so the hero can be a true 100svh. */
@@ -430,9 +439,13 @@ html.hero-opt-lock .site-header {
 }
 
 .hero-opt-a .hero-opt-a__stage {
+  position: absolute;
+  inset: 0;
   display: flex;
-  min-height: 100svh;
-  padding-top: calc(var(--hero-pull) + 1.25rem);
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: var(--hero-pull) 1.5rem 2.5rem;
 }
 
 .hero-opt-intro {
@@ -481,21 +494,13 @@ html.hero-opt-lock .site-header {
   animation: heroOptFade 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s forwards;
 }
 
-.hero-opt-intro__slogan {
-  margin-top: 1.6rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 3.2em;
-}
-
 .hero-opt-intro__line {
-  min-height: 1.3em;
+  margin-top: 1.6rem;
+  min-height: 1.5em;
   font-weight: 700;
-  text-transform: uppercase;
-  font-size: clamp(1rem, 2.6vw, 1.6rem);
-  letter-spacing: 0.08em;
+  font-size: clamp(1rem, 2.8vw, 1.7rem);
+  letter-spacing: 0.04em;
+  text-wrap: balance;
 }
 
 .hero-opt-intro__caret {
@@ -508,16 +513,6 @@ html.hero-opt-lock .site-header {
   animation: heroOptBlink 0.7s steps(1) infinite;
 }
 
-.hero-opt-intro__skip {
-  margin-top: 2.4rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #8a8a8a;
-  opacity: 0;
-  animation: heroOptFade 0.6s ease 1.4s forwards;
-}
-
 @keyframes heroOptLogo {
   to { opacity: 1; transform: none; }
 }
@@ -528,41 +523,87 @@ html.hero-opt-lock .site-header {
   50% { opacity: 0; }
 }
 
-.hero-opt-phrases {
-  display: grid;
-  min-height: 2.2em;
+@keyframes heroOptRise {
+  from { opacity: 0; transform: translateY(1.1rem); }
+  to { opacity: 1; transform: none; }
 }
 
-.hero-opt-phrase {
-  grid-area: 1 / 1;
-  align-self: center;
+.hero-opt-title {
   margin: 0;
   font-weight: 700;
-  text-transform: uppercase;
-  font-size: clamp(2.1rem, 6.2vw, 5.4rem);
+  font-size: clamp(2rem, 6.2vw, 5rem);
   letter-spacing: -0.01em;
-  line-height: 1.02;
+  line-height: 1.05;
   text-wrap: balance;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
-  opacity: 0;
-  transform: translateY(0.45em);
-  transition: opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1), transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.hero-opt-phrase em {
+.hero-opt-title em {
   font-style: normal;
   color: #2dd4bf;
 }
 
-.hero-opt-phrase.is-active {
+.hero-opt-services {
+  display: grid;
+  min-height: 1.4em;
+  margin-top: 1rem;
+}
+
+.hero-opt-service {
+  grid-area: 1 / 1;
+  align-self: center;
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 3.2vw, 2.15rem);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: #2dd4bf;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(0.45em);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hero-opt-service.is-active {
   opacity: 1;
   transform: none;
 }
 
-.hero-opt-phrase.is-leaving {
+.hero-opt-service.is-leaving {
   opacity: 0;
   transform: translateY(-0.35em);
-  transition-duration: 0.7s;
+  transition-duration: 0.6s;
+}
+
+/* First visit: keep hero copy hidden under the splash, then rise in. */
+html:not(.hero-intro-skip) .hero-opt-copy .hero-opt-title,
+html:not(.hero-intro-skip) .hero-opt-copy .hero-opt-services,
+html:not(.hero-intro-skip) .hero-opt-copy .hero-opt-a__ctas {
+  opacity: 0;
+  transform: translateY(1.1rem);
+}
+
+html:not(.hero-intro-skip) .hero-opt-copy.is-revealed .hero-opt-title,
+html:not(.hero-intro-skip) .hero-opt-copy.is-revealed .hero-opt-services,
+html:not(.hero-intro-skip) .hero-opt-copy.is-revealed .hero-opt-a__ctas {
+  animation: heroOptRise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+html:not(.hero-intro-skip) .hero-opt-copy.is-revealed .hero-opt-title { animation-delay: 0.05s; }
+html:not(.hero-intro-skip) .hero-opt-copy.is-revealed .hero-opt-services { animation-delay: 0.18s; }
+html:not(.hero-intro-skip) .hero-opt-copy.is-revealed .hero-opt-a__ctas { animation-delay: 0.32s; }
+
+/* After reveal, let the cycling line keep its own fade. */
+html:not(.hero-intro-skip) .hero-opt-copy.is-revealed .hero-opt-service {
+  animation: none;
+}
+html:not(.hero-intro-skip) .hero-opt-copy.is-revealed .hero-opt-service.is-active {
+  opacity: 1;
+  transform: none;
+}
+html:not(.hero-intro-skip) .hero-opt-copy.is-revealed .hero-opt-service:not(.is-active) {
+  opacity: 0;
 }
 
 .hero-opt-cue {
@@ -599,15 +640,23 @@ html.hero-opt-lock .site-header {
   .hero-opt-intro,
   .hero-opt-intro__logo,
   .hero-opt-intro__name,
-  .hero-opt-intro__skip,
-  .hero-opt-phrase {
+  .hero-opt-title,
+  .hero-opt-services,
+  .hero-opt-a__ctas,
+  .hero-opt-service,
+  html:not(.hero-intro-skip) .hero-opt-copy .hero-opt-title,
+  html:not(.hero-intro-skip) .hero-opt-copy .hero-opt-services,
+  html:not(.hero-intro-skip) .hero-opt-copy .hero-opt-a__ctas,
+  html:not(.hero-intro-skip) .hero-opt-copy.is-revealed .hero-opt-title,
+  html:not(.hero-intro-skip) .hero-opt-copy.is-revealed .hero-opt-services,
+  html:not(.hero-intro-skip) .hero-opt-copy.is-revealed .hero-opt-a__ctas {
     animation: none;
     transition: none;
     opacity: 1;
     transform: none;
   }
 
-  .hero-opt-phrase.is-leaving {
+  .hero-opt-service:not(.is-active) {
     opacity: 0;
   }
 

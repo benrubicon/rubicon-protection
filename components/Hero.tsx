@@ -1,44 +1,56 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HeroMedia } from "@/components/HeroMedia";
 import { photos } from "@/lib/photos";
+import { HERO_INTRO_STORAGE_KEY } from "@/lib/hero-intro";
 import { HeroCtas } from "@/components/hero-options/HeroCtas";
 import { ScrollCue } from "@/components/hero-options/ScrollCue";
-import { heroPhrases } from "@/components/hero-options/phrases";
+import {
+  HERO_HEADLINE,
+  HERO_HEADLINE_ACCENT,
+  HERO_HEADLINE_LEAD,
+  heroServices,
+} from "@/components/hero-options/phrases";
 import { usePrefersReducedMotion } from "@/components/hero-options/usePrefersReducedMotion";
 
 const INTRO_START_MS = 700;
 const CHAR_MS = 70;
-const LINE_GAP_MS = 160;
 const HOLD_MS = 1100;
 const FADE_MS = 850;
-const PHRASE_MS = 7000;
-const SLOGAN = ["ONE CALL.", "EVERY POST COVERED."] as const;
-const INTRO_STORAGE_KEY = "rubicon-home-intro-seen";
+const SERVICE_MS = 4500;
 
-type Intro = "boot" | "on" | "fading" | "off";
-
-function hasSeenIntro() {
-  try {
-    return sessionStorage.getItem(INTRO_STORAGE_KEY) === "1";
-  } catch {
-    return true;
-  }
-}
+type Intro = "on" | "fading" | "off";
 
 function markIntroSeen() {
   try {
-    sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
+    sessionStorage.setItem(HERO_INTRO_STORAGE_KEY, "1");
   } catch {
     /* Private mode or blocked storage: the splash may run again next visit. */
   }
 }
 
+function shouldSkipIntro() {
+  if (document.documentElement.classList.contains("hero-intro-skip")) {
+    return true;
+  }
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return true;
+  }
+  try {
+    return sessionStorage.getItem(HERO_INTRO_STORAGE_KEY) === "1";
+  } catch {
+    return true;
+  }
+}
+
 export function Hero() {
   const reducedMotion = usePrefersReducedMotion();
-  const [intro, setIntro] = useState<Intro>("boot");
-  const [lines, setLines] = useState(["", ""]);
+  // SSR and first hydration always include the splash in the DOM. A blocking
+  // <head> script hides it with .hero-intro-skip when it should not play.
+  const [intro, setIntro] = useState<Intro>("on");
+  const [typed, setTyped] = useState("");
+  const [revealed, setRevealed] = useState(false);
   const [active, setActive] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
   const doneRef = useRef(false);
@@ -50,32 +62,27 @@ export function Hero() {
     timers.current.forEach((id) => window.clearTimeout(id));
     timers.current = [];
     markIntroSeen();
+    setRevealed(true);
     setIntro("fading");
-    // Keep the fade timeout out of `timers` so the intro-effect cleanup
-    // cannot cancel the handoff to "off".
-    window.setTimeout(() => setIntro("off"), FADE_MS);
+    window.setTimeout(() => {
+      document.documentElement.classList.remove("hero-opt-lock");
+      document.documentElement.classList.add("hero-intro-skip");
+      setIntro("off");
+    }, FADE_MS);
   };
 
-  // Decide on the client only so SSR and the first paint are the real hero
-  // (h1, poster, CTAs) with no splash in the HTML.
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const hideSplash = motion || hasSeenIntro();
-    const id = window.setTimeout(() => {
-      if (hideSplash) {
-        doneRef.current = true;
+  useLayoutEffect(() => {
+    if (shouldSkipIntro()) {
+      doneRef.current = true;
+      document.documentElement.classList.add("hero-intro-skip");
+      document.documentElement.classList.remove("hero-opt-lock");
+      const hide = window.setTimeout(() => {
+        setRevealed(true);
         setIntro("off");
-      } else {
-        setIntro("on");
-      }
-    }, 0);
-    return () => window.clearTimeout(id);
-  }, []);
+      }, 0);
+      return () => window.clearTimeout(hide);
+    }
 
-  useEffect(() => {
-    if (intro !== "on") return;
-
-    doneRef.current = false;
     document.documentElement.classList.add("hero-opt-lock");
 
     const later = (ms: number, fn: () => void) => {
@@ -84,21 +91,12 @@ export function Hero() {
     };
 
     later(INTRO_START_MS, () => {
-      let t = 0;
-      SLOGAN.forEach((line, lineIndex) => {
-        line.split("").forEach((_, charIndex) => {
-          later(t, () => {
-            setLines((prev) => {
-              const next = [...prev];
-              next[lineIndex] = line.slice(0, charIndex + 1);
-              return next;
-            });
-          });
-          t += CHAR_MS;
+      HERO_HEADLINE.split("").forEach((_, charIndex) => {
+        later(charIndex * CHAR_MS, () => {
+          setTyped(HERO_HEADLINE.slice(0, charIndex + 1));
         });
-        t += LINE_GAP_MS;
       });
-      later(t + HOLD_MS, skip);
+      later(HERO_HEADLINE.length * CHAR_MS + HOLD_MS, skip);
     });
 
     const onKey = (event: KeyboardEvent) => {
@@ -110,20 +108,11 @@ export function Hero() {
     window.addEventListener("keydown", onKey);
 
     return () => {
-      document.documentElement.classList.remove("hero-opt-lock");
       timers.current.forEach((id) => window.clearTimeout(id));
       window.removeEventListener("keydown", onKey);
     };
-  }, [intro]);
-
-  useEffect(() => {
-    if (intro === "on" || intro === "fading") {
-      document.documentElement.classList.add("hero-opt-lock");
-    } else {
-      document.documentElement.classList.remove("hero-opt-lock");
-    }
-    return () => document.documentElement.classList.remove("hero-opt-lock");
-  }, [intro]);
+    // skip is stable for this mount-only intro run
+  }, []);
 
   useEffect(() => {
     if (intro !== "off" || reducedMotion) return;
@@ -132,27 +121,32 @@ export function Hero() {
       setActive((current) => {
         setLeaving(current);
         timeouts.push(window.setTimeout(() => setLeaving(null), 700));
-        return (current + 1) % heroPhrases.length;
+        return (current + 1) % heroServices.length;
       });
-    }, PHRASE_MS);
+    }, SERVICE_MS);
     return () => {
       window.clearInterval(id);
       timeouts.forEach((t) => window.clearTimeout(t));
     };
   }, [intro, reducedMotion]);
 
-  const showIntro = intro === "on" || intro === "fading";
+  const fading = intro === "fading";
 
   return (
     <section className="hero hero-opt hero-opt-a relative isolate overflow-hidden border-b border-line bg-black">
       <HeroMedia />
       <div className="hero-opt-shade absolute inset-0" aria-hidden />
 
-      <div className="hero-opt-a__stage relative z-10 flex min-h-[inherit] items-center justify-center px-4 text-center sm:px-6">
-        <div className="w-full max-w-5xl">
-          <h1 className="sr-only">One Call. Every Post Covered.</h1>
-          <div className="hero-opt-phrases" aria-hidden="true">
-            {heroPhrases.map((phrase, index) => {
+      <div className="hero-opt-a__stage relative z-10 flex items-center justify-center px-4 text-center sm:px-6">
+        <div
+          className={`hero-opt-copy w-full max-w-5xl${revealed ? " is-revealed" : ""}`}
+        >
+          <h1 className="hero-opt-title display">
+            <span>{HERO_HEADLINE_LEAD}</span>
+            <em>{HERO_HEADLINE_ACCENT}</em>
+          </h1>
+          <div className="hero-opt-services" aria-hidden="true">
+            {heroServices.map((service, index) => {
               const state =
                 index === active
                   ? "is-active"
@@ -161,10 +155,10 @@ export function Hero() {
                     : "";
               return (
                 <p
-                  key={`${phrase.lead}-${phrase.accent}`}
-                  className={`hero-opt-phrase display ${state}`}
+                  key={service}
+                  className={`hero-opt-service display ${state}`}
                 >
-                  <span>{phrase.lead}</span> <em>{phrase.accent}</em>
+                  {service}
                 </p>
               );
             })}
@@ -174,12 +168,12 @@ export function Hero() {
       </div>
       <ScrollCue />
 
-      {showIntro ? (
+      {intro !== "off" ? (
         <div
-          className={`hero-opt-intro ${intro === "fading" ? "is-done" : ""}`}
+          className={`hero-opt-intro${fading ? " is-done" : ""}`}
           onClick={skip}
           role="dialog"
-          aria-label="Rubicon introduction. Click or press Escape to skip."
+          aria-label="Introduction"
         >
           <div className="hero-opt-intro__inner">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -191,17 +185,10 @@ export function Hero() {
               className="hero-opt-intro__logo"
             />
             <p className="hero-opt-intro__name display">RUBICON</p>
-            <div className="hero-opt-intro__slogan" aria-hidden>
-              {SLOGAN.map((full, index) => (
-                <p key={full} className="hero-opt-intro__line display">
-                  {lines[index]}
-                  {index === (lines[1] ? 1 : 0) && intro === "on" ? (
-                    <span className="hero-opt-intro__caret" />
-                  ) : null}
-                </p>
-              ))}
-            </div>
-            <p className="hero-opt-intro__skip">Click or press Esc to skip</p>
+            <p className="hero-opt-intro__line display" aria-hidden>
+              {typed}
+              {intro === "on" ? <span className="hero-opt-intro__caret" /> : null}
+            </p>
           </div>
         </div>
       ) : null}

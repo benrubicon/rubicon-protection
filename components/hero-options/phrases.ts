@@ -1,7 +1,31 @@
-/** Existing Rubicon lines only — not TTH copy. */
-export const heroPhrases = [
-  { lead: "One Call.", accent: "Every Post Covered." },
-  { lead: "Arizona Based.", accent: "Worldwide Reach." },
-  { lead: "One Contract.", accent: "Many Sites." },
-  { lead: "One Call.", accent: "We Staff the Posts." },
-] as const;
+import { industries } from "@/lib/industries";
+import { serviceNav } from "@/lib/site";
+
+export const HERO_HEADLINE_LEAD = "One Call, ";
+export const HERO_HEADLINE_ACCENT = "We Cover Everything";
+export const HERO_HEADLINE = `${HERO_HEADLINE_LEAD}${HERO_HEADLINE_ACCENT}`;
+
+function heroCase(label: string) {
+  return label
+    .split(" ")
+    .map((word, index) => {
+      if (index > 0 && word.toLowerCase() === "and") return "and";
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    })
+    .join(" ");
+}
+
+
+/**
+ * Existing site offerings only. "Security Guards" is listed as armed and
+ * unarmed, which that page already covers. Event venue security is not on
+ * this branch (unpublished work), so it is omitted.
+ */
+export const heroServices: string[] = [
+  ...serviceNav.flatMap((item) =>
+    item.label === "Security Guards"
+      ? ["Armed Security Guards", "Unarmed Security Guards"]
+      : [item.label],
+  ),
+  ...industries.map((industry) => heroCase(industry.title)),
+];
