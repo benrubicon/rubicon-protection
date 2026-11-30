@@ -501,6 +501,12 @@ html.hero-intro-skip .hero-opt-intro {
   font-size: clamp(1rem, 2.8vw, 1.7rem);
   letter-spacing: 0.04em;
   text-wrap: balance;
+  color: #fff;
+}
+
+.hero-opt-intro__line em {
+  font-style: normal;
+  color: #2dd4bf;
 }
 
 .hero-opt-intro__caret {
@@ -561,8 +567,8 @@ html.hero-intro-skip .hero-opt-intro {
   color: #2dd4bf;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
   opacity: 0;
-  transform: translateY(0.45em);
-  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(0.35em);
+  transition: opacity 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .hero-opt-service.is-active {
@@ -572,8 +578,7 @@ html.hero-intro-skip .hero-opt-intro {
 
 .hero-opt-service.is-leaving {
   opacity: 0;
-  transform: translateY(-0.35em);
-  transition-duration: 0.6s;
+  transform: translateY(-0.28em);
 }
 
 /* First visit: keep hero copy hidden under the splash, then rise in. */

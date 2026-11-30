@@ -18,7 +18,8 @@ const INTRO_START_MS = 700;
 const CHAR_MS = 70;
 const HOLD_MS = 1100;
 const FADE_MS = 850;
-const SERVICE_MS = 4500;
+const SERVICE_MS = 1100;
+const SERVICE_FADE_MS = 200;
 
 type Intro = "on" | "fading" | "off";
 
@@ -120,7 +121,7 @@ export function Hero() {
     const id = window.setInterval(() => {
       setActive((current) => {
         setLeaving(current);
-        timeouts.push(window.setTimeout(() => setLeaving(null), 700));
+        timeouts.push(window.setTimeout(() => setLeaving(null), SERVICE_FADE_MS));
         return (current + 1) % heroServices.length;
       });
     }, SERVICE_MS);
@@ -131,6 +132,8 @@ export function Hero() {
   }, [intro, reducedMotion]);
 
   const fading = intro === "fading";
+  const typedLead = typed.slice(0, HERO_HEADLINE_LEAD.length);
+  const typedAccent = typed.slice(HERO_HEADLINE_LEAD.length);
 
   return (
     <section className="hero hero-opt hero-opt-a relative isolate overflow-hidden border-b border-line bg-black">
@@ -186,7 +189,8 @@ export function Hero() {
             />
             <p className="hero-opt-intro__name display">RUBICON</p>
             <p className="hero-opt-intro__line display" aria-hidden>
-              {typed}
+              {typedLead ? <span>{typedLead}</span> : null}
+              {typedAccent ? <em>{typedAccent}</em> : null}
               {intro === "on" ? <span className="hero-opt-intro__caret" /> : null}
             </p>
           </div>
