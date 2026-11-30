@@ -36,6 +36,8 @@ export function HeroOptionA() {
   };
 
   useEffect(() => {
+    doneRef.current = false;
+
     if (reducedMotion) {
       doneRef.current = true;
       const id = window.setTimeout(() => setIntro("off"), 0);
