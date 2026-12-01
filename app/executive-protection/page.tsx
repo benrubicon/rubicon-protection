@@ -4,6 +4,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { IndustryVideo } from "@/components/IndustryVideo";
 import { Photo } from "@/components/Photo";
 import { photos } from "@/lib/photos";
+import { PageJsonLd, serviceCrumbs, serviceVideo } from "@/components/PageJsonLd";
+
 
 export const metadata: Metadata = {
   title: "Executive Protection",
@@ -14,7 +16,16 @@ export const metadata: Metadata = {
 export default function ExecutiveProtectionPage() {
   return (
     <>
-      <IndustryVideo slug="executive-protection" dir="services" />
+      <PageJsonLd
+        crumbs={serviceCrumbs("Executive Protection", "/executive-protection")}
+        video={serviceVideo(
+          "executive-protection",
+          "Executive Protection",
+          "Close-protection details of any size covering home, business, vehicles, family, and travel. Worldwide insurance, threat monitoring, and assessments.",
+          "/executive-protection",
+        )}
+      />
+      <IndustryVideo slug="executive-protection" dir="services" alt="Executive Protection video still" />
       <section className="border-b border-line">
         <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 sm:px-6 lg:gap-10 lg:py-10">
           <div>

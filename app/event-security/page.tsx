@@ -5,6 +5,8 @@ import { IndustryVideo } from "@/components/IndustryVideo";
 import { Photo } from "@/components/Photo";
 import { EventVenueSecurity } from "@/components/EventVenueSecurity";
 import { stock } from "@/lib/photos";
+import { PageJsonLd, serviceCrumbs, serviceVideo } from "@/components/PageJsonLd";
+
 
 export const metadata: Metadata = {
   title: "Event Security",
@@ -15,7 +17,16 @@ export const metadata: Metadata = {
 export default function EventSecurityPage() {
   return (
     <>
-      <IndustryVideo slug="event-security" dir="services" />
+      <PageJsonLd
+        crumbs={serviceCrumbs("Event Security", "/event-security")}
+        video={serviceVideo(
+          "event-security",
+          "Event Security",
+          "Concert, graduation, and convention screening. Selective event staffing since 2016, from 100-person weddings to 18,000-person amphitheaters.",
+          "/event-security",
+        )}
+      />
+      <IndustryVideo slug="event-security" dir="services" alt="Event Security video still" />
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
           <p className="kicker">Venues and crowds</p>

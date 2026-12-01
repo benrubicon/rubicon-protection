@@ -48,7 +48,7 @@ export function HeroMedia() {
     <div className="hero-media absolute inset-0" aria-hidden>
       <Image
         src="/video/hero-poster.jpg"
-        alt=""
+        alt="A uniformed Rubicon Protection officer on a dusk patrol, flashlight toward the ground"
         fill
         priority
         sizes="100vw"

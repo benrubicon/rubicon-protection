@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { IndustryVideo } from "@/components/IndustryVideo";
+import { PageJsonLd, serviceCrumbs, serviceVideo } from "@/components/PageJsonLd";
+
 
 export const metadata: Metadata = {
   title: "Wedding Security",
@@ -52,7 +54,16 @@ const steps = [
 export default function WeddingSecurityPage() {
   return (
     <>
-      <IndustryVideo slug="wedding-security" dir="services" />
+      <PageJsonLd
+        crumbs={serviceCrumbs("Wedding Security", "/wedding-security")}
+        video={serviceVideo(
+          "wedding-security",
+          "Wedding Security",
+          "Wedding security: guest list check-in, coverage where alcohol is served, and suited or uniformed officers staffed to the venue's rules. 833-217-1117.",
+          "/wedding-security",
+        )}
+      />
+      <IndustryVideo slug="wedding-security" dir="services" alt="Wedding Security video still" />
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
           <p className="kicker">Weddings and receptions</p>

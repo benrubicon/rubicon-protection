@@ -1,5 +1,7 @@
 import { CtaBand } from "@/components/CtaBand";
 import { IndustryVideo } from "@/components/IndustryVideo";
+import { PageJsonLd, industryCrumbs } from "@/components/PageJsonLd";
+import { videoUploadDate } from "@/lib/seo";
 import { Photo } from "@/components/Photo";
 import type { Industry } from "@/lib/industries";
 import { industries } from "@/lib/industries";
@@ -26,9 +28,25 @@ export function IndustryPage({ industry }: { industry: Industry }) {
   const hasVideo = videoSlugs.includes(industry.slug);
   const gallery = hasVideo ? [hero, ...rest] : rest;
 
+  const title = industry.metaTitle ?? industry.title;
+  const description = industry.metaDescription;
+  const video = hasVideo
+    ? {
+        name: title,
+        description,
+        contentUrl: `/video/industries/${industry.slug}.mp4`,
+        thumbnailUrl: `/video/industries/${industry.slug}-poster.jpg`,
+        pagePath: industry.href,
+        uploadDate: videoUploadDate,
+      }
+    : undefined;
+
   return (
     <>
-      {hasVideo && <IndustryVideo slug={industry.slug} />}
+      <PageJsonLd crumbs={industryCrumbs(industry.title, industry.href)} video={video} />
+      {hasVideo && (
+        <IndustryVideo slug={industry.slug} alt={`${title} video still`} />
+      )}
       <section className="border-b border-line">
         <div className={`mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 sm:px-6 lg:gap-10 lg:py-10 ${hasVideo ? "" : "lg:grid-cols-[1.35fr_1fr]"}`}>
           <div>

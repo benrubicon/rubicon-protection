@@ -18,6 +18,9 @@ const crawlers = [
   "anthropic-ai",
   "GrokBot",
   "xAI-SearchBot",
+  "Applebot",
+  "Applebot-Extended",
+  "Bingbot",
 ] as const;
 
 export default function robots(): MetadataRoute.Robots {

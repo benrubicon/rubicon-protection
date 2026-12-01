@@ -6,6 +6,8 @@ import { Photo } from "@/components/Photo";
 import { photos } from "@/lib/photos";
 import { nationwide } from "@/lib/site";
 import Link from "next/link";
+import { PageJsonLd, serviceCrumbs, serviceVideo } from "@/components/PageJsonLd";
+
 
 export const metadata: Metadata = {
   title: "National Accounts",
@@ -16,7 +18,16 @@ export const metadata: Metadata = {
 export default function NationalAccountsPage() {
   return (
     <>
-      <IndustryVideo slug="national-accounts" dir="services" />
+      <PageJsonLd
+        crumbs={serviceCrumbs("National Accounts", "/national-accounts")}
+        video={serviceVideo(
+          "national-accounts",
+          "National Accounts",
+          "Nationwide coverage for major companies: one call, Rubicon finds appropriate coverage and staffs posts across stores and locations. 833-217-1117.",
+          "/national-accounts",
+        )}
+      />
+      <IndustryVideo slug="national-accounts" dir="services" alt="National Accounts video still" />
       <section className="border-b border-line">
         <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 sm:px-6 lg:gap-10 lg:py-10">
           <div>
