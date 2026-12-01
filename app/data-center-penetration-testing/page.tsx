@@ -4,6 +4,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { IndustryVideo } from "@/components/IndustryVideo";
 import { Photo } from "@/components/Photo";
 import { stock } from "@/lib/photos";
+import { PageJsonLd, serviceCrumbs, serviceVideo } from "@/components/PageJsonLd";
+
 
 export const metadata: Metadata = {
   title: "Data Center Penetration Testing",
@@ -54,7 +56,16 @@ const steps = [
 export default function DataCenterPenetrationTestingPage() {
   return (
     <>
-      <IndustryVideo slug="data-center-penetration-testing" dir="services" />
+      <PageJsonLd
+        crumbs={serviceCrumbs("Data Center Penetration Testing", "/data-center-penetration-testing")}
+        video={serviceVideo(
+          "data-center-penetration-testing",
+          "Data Center Penetration Testing",
+          "Physical security penetration testing for data centers. Rubicon has tested dozens of facilities over 5 years—hire the team that does the work. 833-217-1117.",
+          "/data-center-penetration-testing",
+        )}
+      />
+      <IndustryVideo slug="data-center-penetration-testing" dir="services" alt="Data Center Penetration Testing video still" />
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
           <p className="kicker">Physical security testing</p>

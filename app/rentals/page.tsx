@@ -3,6 +3,8 @@ import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { IndustryVideo } from "@/components/IndustryVideo";
 import { site } from "@/lib/site";
+import { PageJsonLd, serviceCrumbs, serviceVideo } from "@/components/PageJsonLd";
+
 
 export const metadata: Metadata = {
   title: "Jet & Yacht Rentals",
@@ -40,7 +42,16 @@ const offerings = [
 export default function RentalsPage() {
   return (
     <>
-      <IndustryVideo slug="rentals" dir="services" />
+      <PageJsonLd
+        crumbs={serviceCrumbs("Jet & Yacht Rentals", "/rentals")}
+        video={serviceVideo(
+          "rentals",
+          "Jet & Yacht Rentals",
+          "Private jet, yacht, helicopter, and chauffeured ground transport through partner Advent Jets, with Rubicon security on request. 833-217-1117.",
+          "/rentals",
+        )}
+      />
+      <IndustryVideo slug="rentals" dir="services" alt="Jet & Yacht Rentals video still" />
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
           <p className="kicker">With our partner Advent Jets</p>

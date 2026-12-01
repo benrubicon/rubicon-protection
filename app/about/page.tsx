@@ -3,7 +3,8 @@ import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { Photo } from "@/components/Photo";
 import { photos } from "@/lib/photos";
-import { siteUrl } from "@/lib/seo";
+import { breadcrumbJsonLd, siteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -65,9 +66,14 @@ const work = [
 export default function AboutPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+      <JsonLd
+        data={[
+          aboutJsonLd,
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "About Us", path: "/about" },
+          ]),
+        ]}
       />
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">

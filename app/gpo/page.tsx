@@ -4,6 +4,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { IndustryVideo } from "@/components/IndustryVideo";
 import { Photo } from "@/components/Photo";
 import { photos, stock } from "@/lib/photos";
+import { PageJsonLd, serviceCrumbs, serviceVideo } from "@/components/PageJsonLd";
+
 
 export const metadata: Metadata = {
   title: "Security for GPOs & Group Purchasing Organizations",
@@ -52,7 +54,16 @@ const offered = [
 export default function GpoPage() {
   return (
     <>
-      <IndustryVideo slug="gpo" dir="services" />
+      <PageJsonLd
+        crumbs={serviceCrumbs("Security for GPOs & Group Purchasing Organizations", "/gpo")}
+        video={serviceVideo(
+          "gpo",
+          "Security for GPOs & Group Purchasing Organizations",
+          "GPOs and their members make one call to Rubicon. We staff posts at one site or many across the US, Canada, the UK, Europe and parts of Africa. 833-217-1117.",
+          "/gpo",
+        )}
+      />
+      <IndustryVideo slug="gpo" dir="services" alt="Security for GPOs & Group Purchasing Organizations video still" />
       <section className="border-b border-line">
         <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 sm:px-6 lg:gap-10 lg:py-10">
           <div>

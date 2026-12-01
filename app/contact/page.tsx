@@ -3,6 +3,8 @@ import { Photo } from "@/components/Photo";
 import { QuoteForm } from "@/components/QuoteForm";
 import { photos } from "@/lib/photos";
 import { site } from "@/lib/site";
+import { PageJsonLd } from "@/components/PageJsonLd";
+
 
 export const metadata: Metadata = {
   title: "Get a Security Quote",
@@ -12,7 +14,14 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
+    <>
+      <PageJsonLd
+        crumbs={[
+          { name: "Home", path: "/" },
+          { name: "Get a Security Quote", path: "/contact" },
+        ]}
+      />
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:py-20">
       <div>
         <p className="kicker">Contact</p>
         <h1 className="display mt-3 text-4xl font-semibold uppercase leading-[0.95] sm:text-5xl">
@@ -57,5 +66,6 @@ export default function ContactPage() {
       </div>
       <QuoteForm />
     </section>
+    </>
   );
 }

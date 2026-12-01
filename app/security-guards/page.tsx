@@ -5,6 +5,8 @@ import { IndustryVideo } from "@/components/IndustryVideo";
 import { NationwideBand } from "@/components/NationwideBand";
 import { Photo } from "@/components/Photo";
 import { photos } from "@/lib/photos";
+import { PageJsonLd, serviceCrumbs, serviceVideo } from "@/components/PageJsonLd";
+
 
 export const metadata: Metadata = {
   title: "Security Guards",
@@ -15,7 +17,16 @@ export const metadata: Metadata = {
 export default function SecurityGuardsPage() {
   return (
     <>
-      <IndustryVideo slug="security-guards" dir="services" />
+      <PageJsonLd
+        crumbs={serviceCrumbs("Security Guards", "/security-guards")}
+        video={serviceVideo(
+          "security-guards",
+          "Security Guards",
+          "Uniformed armed and unarmed guards for businesses and government. Checkpoints, property protection, and workplace-violence support.",
+          "/security-guards",
+        )}
+      />
+      <IndustryVideo slug="security-guards" dir="services" alt="Security Guards video still" />
       <section className="border-b border-line">
         <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 py-8 sm:px-6 lg:gap-10 lg:py-10">
           <div>

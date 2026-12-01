@@ -4,6 +4,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { IndustryVideo } from "@/components/IndustryVideo";
 import { Photo } from "@/components/Photo";
 import { photos } from "@/lib/photos";
+import { PageJsonLd, serviceCrumbs, serviceVideo } from "@/components/PageJsonLd";
+
 
 export const metadata: Metadata = {
   title: "Port Security",
@@ -66,7 +68,16 @@ function Bullets({ items }: { items: readonly string[] }) {
 export default function PortSecurityPage() {
   return (
     <>
-      <IndustryVideo slug="port-security" dir="services" />
+      <PageJsonLd
+        crumbs={serviceCrumbs("Port Security", "/port-security")}
+        video={serviceVideo(
+          "port-security",
+          "Port Security",
+          "Port and marine terminal security: access control, TWIC escort, randomized night patrols, and MTSA support under the Facility Security Plan. 833-217-1117.",
+          "/port-security",
+        )}
+      />
+      <IndustryVideo slug="port-security" dir="services" alt="Port Security video still" />
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
           <p className="kicker">Ports and marine terminals</p>

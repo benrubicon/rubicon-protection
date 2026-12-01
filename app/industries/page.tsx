@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { industries } from "@/lib/industries";
+import { PageJsonLd } from "@/components/PageJsonLd";
+
 
 export const metadata: Metadata = {
   title: "Security by Industry",
@@ -13,6 +15,12 @@ export const metadata: Metadata = {
 export default function IndustriesIndexPage() {
   return (
     <>
+      <PageJsonLd
+        crumbs={[
+          { name: "Home", path: "/" },
+          { name: "Industries", path: "/industries" },
+        ]}
+      />
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
           <p className="kicker">Where we work</p>

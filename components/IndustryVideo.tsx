@@ -12,7 +12,15 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export function IndustryVideo({ slug, dir = "industries" }: { slug: string; dir?: string }) {
+export function IndustryVideo({
+  slug,
+  dir = "industries",
+  alt,
+}: {
+  slug: string;
+  dir?: string;
+  alt: string;
+}) {
   const reducedMotion = useSyncExternalStore(subscribe, prefersReducedMotion, () => true);
   const ref = useRef<HTMLVideoElement>(null);
   const base = `/video/${dir}/${slug}`;
@@ -44,13 +52,19 @@ export function IndustryVideo({ slug, dir = "industries" }: { slug: string; dir?
     <section className="border-b border-line">
       <div className="mx-auto max-w-6xl px-0 py-0 sm:px-6 sm:py-6">
         <div className="relative aspect-video overflow-hidden bg-black sm:photo-frame lg:aspect-[21/9]">
-          {reducedMotion ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={`${base}-poster.jpg`} alt="" className="h-full w-full object-cover" />
-          ) : (
+          {/* Poster is the LCP image; the video uses preload=metadata, not the full file. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`${base}-poster.jpg`}
+            alt={alt}
+            className="absolute inset-0 h-full w-full object-cover"
+            fetchPriority="high"
+            decoding="async"
+          />
+          {reducedMotion ? null : (
             <video
               ref={ref}
-              className="h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover"
               autoPlay
               muted
               loop

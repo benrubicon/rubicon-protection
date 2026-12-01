@@ -108,3 +108,52 @@ export const websiteJsonLd = {
   url: siteUrl,
   publisher: { "@id": `${siteUrl}/#organization` },
 };
+
+export type Crumb = { name: string; path: string };
+
+export function breadcrumbJsonLd(items: Crumb[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.path === "/" ? siteUrl : `${siteUrl}${item.path}`,
+    })),
+  };
+}
+
+export function videoObjectJsonLd({
+  name,
+  description,
+  contentUrl,
+  thumbnailUrl,
+  uploadDate,
+  pagePath,
+}: {
+  name: string;
+  description: string;
+  contentUrl: string;
+  thumbnailUrl: string;
+  uploadDate: string;
+  pagePath: string;
+}) {
+  const abs = (path: string) =>
+    path.startsWith("http") ? path : `${siteUrl}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name,
+    description,
+    thumbnailUrl: abs(thumbnailUrl),
+    contentUrl: abs(contentUrl),
+    uploadDate,
+    publisher: { "@id": `${siteUrl}/#organization` },
+    isFamilyFriendly: true,
+    mainEntityOfPage: abs(pagePath === "/" ? "/" : pagePath),
+  };
+}
+
+/** Date the current hero and page videos went live on production. */
+export const videoUploadDate = "2026-12-01";

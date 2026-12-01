@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { IndustryVideo } from "@/components/IndustryVideo";
+import { PageJsonLd, serviceCrumbs, serviceVideo } from "@/components/PageJsonLd";
+
 
 export const metadata: Metadata = {
   title: "Threat Monitoring",
@@ -113,7 +115,16 @@ const evidence = [
 export default function ThreatMonitoringPage() {
   return (
     <>
-      <IndustryVideo slug="threat-monitoring" dir="services" />
+      <PageJsonLd
+        crumbs={serviceCrumbs("Threat Monitoring", "/threat-monitoring")}
+        video={serviceVideo(
+          "threat-monitoring",
+          "Threat Monitoring",
+          "Public-information-only review of online content about the people we protect, so the detail knows about a problem before it shows up in person. 833-217-1117.",
+          "/threat-monitoring",
+        )}
+      />
+      <IndustryVideo slug="threat-monitoring" dir="services" alt="Threat Monitoring video still" />
       <section className="border-b border-line">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
           <p className="kicker">Protective intelligence</p>
