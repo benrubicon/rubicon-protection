@@ -32,8 +32,7 @@ const legacyRedirects: { source: string; destination: string }[] = [
   { source: "/index.php", destination: "/" },
 
   // About / company
-  { source: "/about-us", destination: "/" },
-  { source: "/about", destination: "/" },
+  { source: "/about-us", destination: "/about" },
   { source: "/why-choose-us", destination: "/" },
   { source: "/where-we-operate", destination: "/national-accounts" },
   { source: "/services", destination: "/" },

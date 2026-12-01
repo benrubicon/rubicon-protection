@@ -23,6 +23,7 @@ export const serviceNav = [
   { href: "/event-security", label: "Event Security" },
   { href: "/wedding-security", label: "Wedding Security" },
   { href: "/security-guards", label: "Security Guards" },
+  { href: "/port-security", label: "Port Security" },
   {
     href: "/data-center-penetration-testing",
     label: "Data Center Penetration Testing",
@@ -51,6 +52,12 @@ export const services = [
     title: "Security Guards",
     summary:
       "Uniformed armed and unarmed officers for businesses and government: checkpoints, secure areas, and workplace-violence support.",
+  },
+  {
+    href: "/port-security",
+    title: "Port Security",
+    summary:
+      "TWIC-credentialed officers for ports and marine terminals: randomized night patrols, MTSA coverage, and an armed 24/7 call-out pool.",
   },
   {
     href: "/national-accounts",
@@ -95,6 +102,7 @@ export const serviceOptions = [
   "Event Security",
   "Wedding Security",
   "Security Guards",
+  "Port Security",
   "Data Center Penetration Testing",
   "Threat Monitoring",
   "National Accounts",

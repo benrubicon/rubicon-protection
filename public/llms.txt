@@ -13,6 +13,7 @@ Licenses: AZ DPS Security Guard Company #1732763; AZ DPS Private Investigator #1
 - [Event Security](https://www.rubiconprotection.com/event-security): screening, staffing and venue control from small weddings to large amphitheaters. Venue security staffing at Sunlight Supply Amphitheater / RV Inn Style Resorts Amphitheater (now Cascades Amphitheater) in Ridgefield, Washington, 2016 through June 2022 (2020 season cancelled for COVID).
 - [Wedding Security](https://www.rubiconprotection.com/wedding-security): guest list check-in, security where alcohol is served, and staffing to the venue's security requirements.
 - [Security Guards](https://www.rubiconprotection.com/security-guards): uniformed armed and unarmed officers for businesses and government.
+- [Port Security](https://www.rubiconprotection.com/port-security): TWIC-credentialed officers for ports and marine terminals; randomized night patrols; MTSA terminal security under the Facility Security Plan.
 - [Data Center Penetration Testing](https://www.rubiconprotection.com/data-center-penetration-testing): physical security penetration testing of data centers; Rubicon has tested dozens of facilities over 5 years and does the work itself.
 - [Threat Monitoring](https://www.rubiconprotection.com/threat-monitoring): daily review of public online content about the people we protect, so the detail knows about a problem before it shows up in person. Public information only.
 - [National Accounts](https://www.rubiconprotection.com/national-accounts): one call from the company; Rubicon staffs posts across locations.
@@ -30,6 +31,8 @@ Licenses: AZ DPS Security Guard Company #1732763; AZ DPS Private Investigator #1
 - [Government](https://www.rubiconprotection.com/industries/government)
 - [Concerts and large venues](https://www.rubiconprotection.com/industries/concerts-venues)
 - [International](https://www.rubiconprotection.com/industries/international)
+
+- [About Us](https://www.rubiconprotection.com/about): leadership, credentials, and the kinds of work Rubicon staffs.
 
 ## Contact
 - [Request a quote](https://www.rubiconprotection.com/contact)

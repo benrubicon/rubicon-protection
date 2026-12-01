@@ -140,6 +140,14 @@ export function Header() {
             pathname={pathname}
           />
           <Link
+            href="/about"
+            className="nav-link"
+            data-active={pathname.startsWith("/about") ? "true" : undefined}
+            aria-current={pathname.startsWith("/about") ? "page" : undefined}
+          >
+            About
+          </Link>
+          <Link
             href="/contact"
             className="nav-link"
             data-active={pathname.startsWith("/contact") ? "true" : undefined}
@@ -229,6 +237,15 @@ export function Header() {
               </li>
             ))}
             <li className="pt-2">
+              <Link
+                href="/about"
+                className="block py-1 text-base text-white"
+                onClick={() => setOpen(false)}
+              >
+                About
+              </Link>
+            </li>
+            <li>
               <Link
                 href="/contact"
                 className="block py-1 text-base text-white"
