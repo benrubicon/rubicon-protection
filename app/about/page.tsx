@@ -76,9 +76,8 @@ export default function AboutPage() {
             About Us
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
-            Rubicon Protection is an Arizona based security company with
-            worldwide reach. The company is founded and led by retired law
-            enforcement.
+            Rubicon Protection is a security company with worldwide reach.
+            The company is founded and led by retired law enforcement.
           </p>
         </div>
       </section>
