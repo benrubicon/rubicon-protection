@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { serviceOptions, site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent" | "ready" | "error";
@@ -8,6 +8,11 @@ type Status = "idle" | "sending" | "sent" | "ready" | "error";
 export function QuoteForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [mailtoHref, setMailtoHref] = useState("");
+  // When the form appeared, for the server's minimum-fill-time check.
+  const shownAt = useRef<number | null>(null);
+  useEffect(() => {
+    shownAt.current = performance.now();
+  }, []);
 
   const fields = useMemo(
     () => [
@@ -58,7 +63,17 @@ export function QuoteForm() {
       const res = await fetch("/api/quote", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name, email, phone, company, service, message, website }),
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          company,
+          service,
+          message,
+          website,
+          elapsedMs:
+            shownAt.current === null ? undefined : Math.round(performance.now() - shownAt.current),
+        }),
       });
       if (res.ok) {
         setStatus("sent");
@@ -128,7 +143,18 @@ export function QuoteForm() {
         />
       </label>
 
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+      <div aria-hidden className="sr-only">
+        <label htmlFor="website">Leave this field empty</label>
+        <input
+          id="website"
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden
+          defaultValue=""
+        />
+      </div>
 
       {status === "sent" ? (
         <p className="text-sm text-white" role="status">

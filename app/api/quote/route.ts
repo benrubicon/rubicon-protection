@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { checkSpam, logLine } from "@/lib/quote-spam/check";
 
 export const runtime = "nodejs";
 
@@ -31,11 +32,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, reason: "bad_request" }, { status: 400 });
   }
 
-  // Honeypot: real visitors never fill this hidden field.
-  if (clean(body.website)) {
-    return NextResponse.json({ ok: true });
-  }
-
   const name = clean(body.name, 200);
   const email = clean(body.email, 200);
   const phone = clean(body.phone, 60);
@@ -45,6 +41,26 @@ export async function POST(request: Request) {
 
   if (!name || !email || !phone || !company || !service || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return NextResponse.json({ ok: false, reason: "invalid" }, { status: 400 });
+  }
+
+  // Spam filter: drop silently with the normal success response.
+  const verdict = checkSpam({
+    name,
+    email,
+    phone,
+    company,
+    service,
+    message,
+    website: clean(body.website, 200),
+    elapsedMs: body.elapsedMs,
+  });
+  const logged = { name, email, phone, company, service, message, website: "", elapsedMs: body.elapsedMs };
+  if (verdict.drop) {
+    console.log(logLine("quote_dropped", logged, verdict.reason));
+    return NextResponse.json({ ok: true });
+  }
+  if (verdict.note) {
+    console.log(logLine("quote_timing_missing", logged, verdict.note));
   }
 
   const text = [
